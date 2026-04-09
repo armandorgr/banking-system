@@ -18,7 +18,6 @@ import java.util.UUID;
 public class UserJpaEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.AUTO)
     @Column(columnDefinition = "uuid", updatable = false, nullable = false)
     private UUID id;
 
@@ -47,4 +46,7 @@ public class UserJpaEntity {
     @UpdateTimestamp
     @Column(name = "updated_at", nullable = false)
     private ZonedDateTime updatedAt;
+
+    @Column(name="account_id", nullable = true, columnDefinition = "uuid", unique = true)
+    private UUID accountId;
 }

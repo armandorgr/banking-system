@@ -20,6 +20,8 @@ import com.banking.system.authorization.service.domain.exception.AuthorizationNo
 import com.banking.system.authorization.service.domain.service.AuthorizationDomainService;
 import com.banking.system.authorization.service.domain.valueobject.Email;
 import com.banking.system.authorization.service.domain.valueobject.TokenId;
+import com.banking.system.outbox.model.OutboxStatus;
+import com.banking.system.saga.SagaStatus;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -32,7 +34,7 @@ import java.util.UUID;
 /**
  * Implementation of the AuthorizationCommandService input port.
  * Orchestrates domain service, repositories, and outbox helper.
- *
+ * <p>
  * NOTE: JWT generation/validation is delegated to JwtService (in authorization-application module)
  * via a port interface to keep this layer framework-agnostic regarding security libraries.
  */
@@ -41,15 +43,15 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class AuthorizationCommandServiceImpl implements AuthorizationCommandService {
 
-    private final AuthorizationDomainService    domainService;
-    private final AuthorizationDomainMapper     domainMapper;
-    private final AuthorizationOutboxHelper     outboxHelper;
-    private final UserRepository                userRepository;
-    private final RefreshTokenRepository        refreshTokenRepository;
-    private final RevokedTokenRepository        revokedTokenRepository;
-    private final PasswordEncoder               passwordEncoder;
-    private final JwtPort                       jwtPort;
-    private final RefreshTokenPort              refreshTokenPort;
+    private final AuthorizationDomainService domainService;
+    private final AuthorizationDomainMapper domainMapper;
+    private final AuthorizationOutboxHelper outboxHelper;
+    private final UserRepository userRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
+    private final RevokedTokenRepository revokedTokenRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtPort jwtPort;
+    private final RefreshTokenPort refreshTokenPort;
 
     // Thread-local to pass the raw refresh token back to the controller
     private final ThreadLocal<String> lastRefreshToken = new ThreadLocal<>();
@@ -71,10 +73,15 @@ public class AuthorizationCommandServiceImpl implements AuthorizationCommandServ
 
         // Domain service validates invariants and raises UserCreatedEvent
         UserCreatedEvent event = domainService.validateAndInitiateUserRegistration(user);
-
         // Persist user and outbox entry in the SAME transaction (Outbox Pattern)
         User savedUser = userRepository.save(user);
-        outboxHelper.saveUserCreatedOutboxMessage(event, UUID.randomUUID());
+        log.info("Event userid: {}, saved user id: {}, user userid: {}", event.getUser().getId().getValue(), savedUser.getId().getValue(), user.getId().getValue());
+        outboxHelper.saveUserCreatedOutboxMessage(
+                domainMapper.userCreatedEventToPayload(event),
+                SagaStatus.STARTED,
+                OutboxStatus.STARTED,
+                UUID.randomUUID()
+        );
 
         log.info("User registered: id='{}' email='{}'",
                 savedUser.getId().getValue(), savedUser.getEmail().getValue());
@@ -103,7 +110,7 @@ public class AuthorizationCommandServiceImpl implements AuthorizationCommandServ
         refreshTokenRepository.deleteByUserId(user.getId());
 
         // Generate tokens
-        String accessToken  = jwtPort.generateAccessToken(user);
+        String accessToken = jwtPort.generateAccessToken(user);
         String rawRefreshToken = refreshTokenPort.generateRawToken();
 
         // Persist new refresh token

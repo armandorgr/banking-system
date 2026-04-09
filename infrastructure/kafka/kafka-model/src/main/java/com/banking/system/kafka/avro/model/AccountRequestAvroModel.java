@@ -12,11 +12,11 @@ import org.apache.avro.message.BinaryMessageDecoder;
 import org.apache.avro.message.SchemaStore;
 
 @org.apache.avro.specific.AvroGenerated
-public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecordBase implements org.apache.avro.specific.SpecificRecord {
-  private static final long serialVersionUID = 3079021715529360406L;
+public class AccountRequestAvroModel extends org.apache.avro.specific.SpecificRecordBase implements org.apache.avro.specific.SpecificRecord {
+  private static final long serialVersionUID = 7026439567682112984L;
 
 
-  public static final org.apache.avro.Schema SCHEMA$ = new org.apache.avro.Schema.Parser().parse("{\"type\":\"record\",\"name\":\"UserCreatedAvroModel\",\"namespace\":\"com.banking.system.kafka.avro.model\",\"fields\":[{\"name\":\"sagaId\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"userId\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"email\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"firstName\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"lastName\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"role\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"createdAt\",\"type\":{\"type\":\"long\",\"logicalType\":\"timestamp-millis\"}}]}");
+  public static final org.apache.avro.Schema SCHEMA$ = new org.apache.avro.Schema.Parser().parse("{\"type\":\"record\",\"name\":\"AccountRequestAvroModel\",\"namespace\":\"com.banking.system.kafka.avro.model\",\"fields\":[{\"name\":\"sagaId\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"userId\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"email\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"firstName\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"lastName\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"role\",\"type\":{\"type\":\"string\",\"avro.java.string\":\"String\"}},{\"name\":\"createdAt\",\"type\":{\"type\":\"long\",\"logicalType\":\"timestamp-millis\"}}]}");
   public static org.apache.avro.Schema getClassSchema() { return SCHEMA$; }
 
   private static final SpecificData MODEL$ = new SpecificData();
@@ -24,17 +24,17 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
     MODEL$.addLogicalTypeConversion(new org.apache.avro.data.TimeConversions.TimestampMillisConversion());
   }
 
-  private static final BinaryMessageEncoder<UserCreatedAvroModel> ENCODER =
+  private static final BinaryMessageEncoder<AccountRequestAvroModel> ENCODER =
       new BinaryMessageEncoder<>(MODEL$, SCHEMA$);
 
-  private static final BinaryMessageDecoder<UserCreatedAvroModel> DECODER =
+  private static final BinaryMessageDecoder<AccountRequestAvroModel> DECODER =
       new BinaryMessageDecoder<>(MODEL$, SCHEMA$);
 
   /**
    * Return the BinaryMessageEncoder instance used by this class.
    * @return the message encoder used by this class
    */
-  public static BinaryMessageEncoder<UserCreatedAvroModel> getEncoder() {
+  public static BinaryMessageEncoder<AccountRequestAvroModel> getEncoder() {
     return ENCODER;
   }
 
@@ -42,7 +42,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
    * Return the BinaryMessageDecoder instance used by this class.
    * @return the message decoder used by this class
    */
-  public static BinaryMessageDecoder<UserCreatedAvroModel> getDecoder() {
+  public static BinaryMessageDecoder<AccountRequestAvroModel> getDecoder() {
     return DECODER;
   }
 
@@ -51,12 +51,12 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
    * @param resolver a {@link SchemaStore} used to find schemas by fingerprint
    * @return a BinaryMessageDecoder instance for this class backed by the given SchemaStore
    */
-  public static BinaryMessageDecoder<UserCreatedAvroModel> createDecoder(SchemaStore resolver) {
+  public static BinaryMessageDecoder<AccountRequestAvroModel> createDecoder(SchemaStore resolver) {
     return new BinaryMessageDecoder<>(MODEL$, SCHEMA$, resolver);
   }
 
   /**
-   * Serializes this UserCreatedAvroModel to a ByteBuffer.
+   * Serializes this AccountRequestAvroModel to a ByteBuffer.
    * @return a buffer holding the serialized data for this instance
    * @throws java.io.IOException if this instance could not be serialized
    */
@@ -65,12 +65,12 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
   }
 
   /**
-   * Deserializes a UserCreatedAvroModel from a ByteBuffer.
+   * Deserializes a AccountRequestAvroModel from a ByteBuffer.
    * @param b a byte buffer holding serialized data for an instance of this class
-   * @return a UserCreatedAvroModel instance decoded from the given buffer
+   * @return a AccountRequestAvroModel instance decoded from the given buffer
    * @throws java.io.IOException if the given bytes could not be deserialized into an instance of this class
    */
-  public static UserCreatedAvroModel fromByteBuffer(
+  public static AccountRequestAvroModel fromByteBuffer(
       java.nio.ByteBuffer b) throws java.io.IOException {
     return DECODER.decode(b);
   }
@@ -88,7 +88,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
    * to their default values from the schema.  If that is desired then
    * one should use <code>newBuilder()</code>.
    */
-  public UserCreatedAvroModel() {}
+  public AccountRequestAvroModel() {}
 
   /**
    * All-args constructor.
@@ -100,7 +100,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
    * @param role The new value for role
    * @param createdAt The new value for createdAt
    */
-  public UserCreatedAvroModel(java.lang.String sagaId, java.lang.String userId, java.lang.String email, java.lang.String firstName, java.lang.String lastName, java.lang.String role, java.time.Instant createdAt) {
+  public AccountRequestAvroModel(java.lang.String sagaId, java.lang.String userId, java.lang.String email, java.lang.String firstName, java.lang.String lastName, java.lang.String role, java.time.Instant createdAt) {
     this.sagaId = sagaId;
     this.userId = userId;
     this.email = email;
@@ -284,45 +284,45 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
   }
 
   /**
-   * Creates a new UserCreatedAvroModel RecordBuilder.
-   * @return A new UserCreatedAvroModel RecordBuilder
+   * Creates a new AccountRequestAvroModel RecordBuilder.
+   * @return A new AccountRequestAvroModel RecordBuilder
    */
-  public static com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder newBuilder() {
-    return new com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder();
+  public static com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder newBuilder() {
+    return new com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder();
   }
 
   /**
-   * Creates a new UserCreatedAvroModel RecordBuilder by copying an existing Builder.
+   * Creates a new AccountRequestAvroModel RecordBuilder by copying an existing Builder.
    * @param other The existing builder to copy.
-   * @return A new UserCreatedAvroModel RecordBuilder
+   * @return A new AccountRequestAvroModel RecordBuilder
    */
-  public static com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder newBuilder(com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder other) {
+  public static com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder newBuilder(com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder other) {
     if (other == null) {
-      return new com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder();
+      return new com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder();
     } else {
-      return new com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder(other);
+      return new com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder(other);
     }
   }
 
   /**
-   * Creates a new UserCreatedAvroModel RecordBuilder by copying an existing UserCreatedAvroModel instance.
+   * Creates a new AccountRequestAvroModel RecordBuilder by copying an existing AccountRequestAvroModel instance.
    * @param other The existing instance to copy.
-   * @return A new UserCreatedAvroModel RecordBuilder
+   * @return A new AccountRequestAvroModel RecordBuilder
    */
-  public static com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder newBuilder(com.banking.system.kafka.avro.model.UserCreatedAvroModel other) {
+  public static com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder newBuilder(com.banking.system.kafka.avro.model.AccountRequestAvroModel other) {
     if (other == null) {
-      return new com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder();
+      return new com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder();
     } else {
-      return new com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder(other);
+      return new com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder(other);
     }
   }
 
   /**
-   * RecordBuilder for UserCreatedAvroModel instances.
+   * RecordBuilder for AccountRequestAvroModel instances.
    */
   @org.apache.avro.specific.AvroGenerated
-  public static class Builder extends org.apache.avro.specific.SpecificRecordBuilderBase<UserCreatedAvroModel>
-    implements org.apache.avro.data.RecordBuilder<UserCreatedAvroModel> {
+  public static class Builder extends org.apache.avro.specific.SpecificRecordBuilderBase<AccountRequestAvroModel>
+    implements org.apache.avro.data.RecordBuilder<AccountRequestAvroModel> {
 
     private java.lang.String sagaId;
     private java.lang.String userId;
@@ -341,7 +341,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
      * Creates a Builder by copying an existing Builder.
      * @param other The existing Builder to copy.
      */
-    private Builder(com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder other) {
+    private Builder(com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder other) {
       super(other);
       if (isValidValue(fields()[0], other.sagaId)) {
         this.sagaId = data().deepCopy(fields()[0].schema(), other.sagaId);
@@ -374,10 +374,10 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
     }
 
     /**
-     * Creates a Builder by copying an existing UserCreatedAvroModel instance
+     * Creates a Builder by copying an existing AccountRequestAvroModel instance
      * @param other The existing instance to copy.
      */
-    private Builder(com.banking.system.kafka.avro.model.UserCreatedAvroModel other) {
+    private Builder(com.banking.system.kafka.avro.model.AccountRequestAvroModel other) {
       super(SCHEMA$, MODEL$);
       if (isValidValue(fields()[0], other.sagaId)) {
         this.sagaId = data().deepCopy(fields()[0].schema(), other.sagaId);
@@ -423,7 +423,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * @param value The value of 'sagaId'.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder setSagaId(java.lang.String value) {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder setSagaId(java.lang.String value) {
       validate(fields()[0], value);
       this.sagaId = value;
       fieldSetFlags()[0] = true;
@@ -443,7 +443,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * Clears the value of the 'sagaId' field.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder clearSagaId() {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder clearSagaId() {
       sagaId = null;
       fieldSetFlags()[0] = false;
       return this;
@@ -463,7 +463,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * @param value The value of 'userId'.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder setUserId(java.lang.String value) {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder setUserId(java.lang.String value) {
       validate(fields()[1], value);
       this.userId = value;
       fieldSetFlags()[1] = true;
@@ -483,7 +483,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * Clears the value of the 'userId' field.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder clearUserId() {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder clearUserId() {
       userId = null;
       fieldSetFlags()[1] = false;
       return this;
@@ -503,7 +503,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * @param value The value of 'email'.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder setEmail(java.lang.String value) {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder setEmail(java.lang.String value) {
       validate(fields()[2], value);
       this.email = value;
       fieldSetFlags()[2] = true;
@@ -523,7 +523,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * Clears the value of the 'email' field.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder clearEmail() {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder clearEmail() {
       email = null;
       fieldSetFlags()[2] = false;
       return this;
@@ -543,7 +543,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * @param value The value of 'firstName'.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder setFirstName(java.lang.String value) {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder setFirstName(java.lang.String value) {
       validate(fields()[3], value);
       this.firstName = value;
       fieldSetFlags()[3] = true;
@@ -563,7 +563,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * Clears the value of the 'firstName' field.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder clearFirstName() {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder clearFirstName() {
       firstName = null;
       fieldSetFlags()[3] = false;
       return this;
@@ -583,7 +583,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * @param value The value of 'lastName'.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder setLastName(java.lang.String value) {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder setLastName(java.lang.String value) {
       validate(fields()[4], value);
       this.lastName = value;
       fieldSetFlags()[4] = true;
@@ -603,7 +603,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * Clears the value of the 'lastName' field.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder clearLastName() {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder clearLastName() {
       lastName = null;
       fieldSetFlags()[4] = false;
       return this;
@@ -623,7 +623,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * @param value The value of 'role'.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder setRole(java.lang.String value) {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder setRole(java.lang.String value) {
       validate(fields()[5], value);
       this.role = value;
       fieldSetFlags()[5] = true;
@@ -643,7 +643,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * Clears the value of the 'role' field.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder clearRole() {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder clearRole() {
       role = null;
       fieldSetFlags()[5] = false;
       return this;
@@ -663,7 +663,7 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * @param value The value of 'createdAt'.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder setCreatedAt(java.time.Instant value) {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder setCreatedAt(java.time.Instant value) {
       validate(fields()[6], value);
       this.createdAt = value.truncatedTo(java.time.temporal.ChronoUnit.MILLIS);
       fieldSetFlags()[6] = true;
@@ -683,16 +683,16 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
       * Clears the value of the 'createdAt' field.
       * @return This builder.
       */
-    public com.banking.system.kafka.avro.model.UserCreatedAvroModel.Builder clearCreatedAt() {
+    public com.banking.system.kafka.avro.model.AccountRequestAvroModel.Builder clearCreatedAt() {
       fieldSetFlags()[6] = false;
       return this;
     }
 
     @Override
     @SuppressWarnings("unchecked")
-    public UserCreatedAvroModel build() {
+    public AccountRequestAvroModel build() {
       try {
-        UserCreatedAvroModel record = new UserCreatedAvroModel();
+        AccountRequestAvroModel record = new AccountRequestAvroModel();
         record.sagaId = fieldSetFlags()[0] ? this.sagaId : (java.lang.String) defaultValue(fields()[0]);
         record.userId = fieldSetFlags()[1] ? this.userId : (java.lang.String) defaultValue(fields()[1]);
         record.email = fieldSetFlags()[2] ? this.email : (java.lang.String) defaultValue(fields()[2]);
@@ -710,8 +710,8 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
   }
 
   @SuppressWarnings("unchecked")
-  private static final org.apache.avro.io.DatumWriter<UserCreatedAvroModel>
-    WRITER$ = (org.apache.avro.io.DatumWriter<UserCreatedAvroModel>)MODEL$.createDatumWriter(SCHEMA$);
+  private static final org.apache.avro.io.DatumWriter<AccountRequestAvroModel>
+    WRITER$ = (org.apache.avro.io.DatumWriter<AccountRequestAvroModel>)MODEL$.createDatumWriter(SCHEMA$);
 
   @Override public void writeExternal(java.io.ObjectOutput out)
     throws java.io.IOException {
@@ -719,8 +719,8 @@ public class UserCreatedAvroModel extends org.apache.avro.specific.SpecificRecor
   }
 
   @SuppressWarnings("unchecked")
-  private static final org.apache.avro.io.DatumReader<UserCreatedAvroModel>
-    READER$ = (org.apache.avro.io.DatumReader<UserCreatedAvroModel>)MODEL$.createDatumReader(SCHEMA$);
+  private static final org.apache.avro.io.DatumReader<AccountRequestAvroModel>
+    READER$ = (org.apache.avro.io.DatumReader<AccountRequestAvroModel>)MODEL$.createDatumReader(SCHEMA$);
 
   @Override public void readExternal(java.io.ObjectInput in)
     throws java.io.IOException {

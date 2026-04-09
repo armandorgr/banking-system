@@ -11,7 +11,7 @@ import java.util.UUID;
 @NoArgsConstructor
 @AllArgsConstructor
 @Entity
-@Table(name = "revoked_tokens")
+@Table(name = "revoked_tokens",schema = "auth")
 public class RevokedTokenJpaEntity {
 
     @Id

@@ -13,6 +13,7 @@
         <module>common/common-domain</module>
         <module>common/common-security</module>
         <module>common/common-dataaccess</module>
+        <module>account-service</module>
     </modules>
 
     <groupId>com.banking.system</groupId>
@@ -131,6 +132,33 @@
             <dependency>
                 <groupId>com.banking.system</groupId>
                 <artifactId>authorization-application</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- Internal account modules -->
+            <dependency>
+                <groupId>com.banking.system</groupId>
+                <artifactId>account-domain-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.banking.system</groupId>
+                <artifactId>account-application-service</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.banking.system</groupId>
+                <artifactId>account-dataaccess</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.banking.system</groupId>
+                <artifactId>account-messaging</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.banking.system</groupId>
+                <artifactId>account-application</artifactId>
                 <version>${project.version}</version>
             </dependency>
 

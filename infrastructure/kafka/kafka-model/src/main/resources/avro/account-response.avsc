@@ -1,0 +1,11 @@
+{
+  "namespace": "com.banking.system.kafka.avro.model",
+  "type": "record",
+  "name": "AccountResponseAvroModel",
+  "fields": [
+    {"name": "sagaId",    "type": "string"},
+    {"name": "userId",    "type": "string"},
+    {"name": "accountId", "type": "string"},
+    {"name": "createdAt", "type": {"type": "long", "logicalType": "timestamp-millis"}}
+  ]
+}

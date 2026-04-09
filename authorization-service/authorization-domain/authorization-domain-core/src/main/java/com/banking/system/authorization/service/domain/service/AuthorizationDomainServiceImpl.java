@@ -5,6 +5,7 @@ import com.banking.system.authorization.service.domain.entity.RevokedToken;
 import com.banking.system.authorization.service.domain.entity.User;
 import com.banking.system.authorization.service.domain.event.UserCreatedEvent;
 import com.banking.system.authorization.service.domain.exception.AuthorizationDomainException;
+import com.banking.system.authorization.service.domain.valueobject.AccountId;
 import com.banking.system.authorization.service.domain.valueobject.TokenId;
 import java.time.ZonedDateTime;
 import java.util.UUID;
@@ -53,5 +54,10 @@ public class AuthorizationDomainServiceImpl implements AuthorizationDomainServic
                 .revokedAt(ZonedDateTime.now())
                 .expiresAt(expiresAt)
                 .build();
+    }
+
+    @Override
+    public void associateAccount(User user, AccountId accountId) {
+        user.associateAccount(accountId);
     }
 }

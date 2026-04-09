@@ -2,6 +2,7 @@ package com.banking.system.authorization.service.application.service.port.output
 
 import com.banking.system.authorization.service.application.service.outbox.model.AuthorizationOutboxMessage;
 import com.banking.system.outbox.model.OutboxStatus;
+import com.banking.system.saga.SagaStatus;
 
 import java.util.List;
 import java.util.Optional;
@@ -20,4 +21,8 @@ public interface AuthorizationOutboxRepository {
                                                                       OutboxStatus outboxStatus);
 
     void deleteByOutboxStatus(OutboxStatus outboxStatus);
+
+    Optional<AuthorizationOutboxMessage> findByTypeAndSagaIdAndSagaStatus(String type,
+                                                                         UUID sagaId,
+                                                                         SagaStatus... sagaStatus);
 }

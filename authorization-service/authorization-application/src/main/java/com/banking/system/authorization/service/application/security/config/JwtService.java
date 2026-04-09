@@ -3,7 +3,6 @@ package com.banking.system.authorization.service.application.security.config;
 import com.banking.system.authorization.service.application.service.JwtPort;
 import com.banking.system.authorization.service.application.service.RefreshTokenPort;
 import com.banking.system.authorization.service.domain.entity.User;
-import com.banking.systema.common.security.validator.TokenValidator;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
@@ -36,7 +35,7 @@ import java.util.UUID;
 @Slf4j
 @Service
 @RequiredArgsConstructor
-public class JwtService implements JwtPort, RefreshTokenPort, TokenValidator {
+public class JwtService implements JwtPort, RefreshTokenPort {
 
     private final JwtProperties  jwtProperties;
     private final ResourceLoader resourceLoader;
@@ -94,8 +93,8 @@ public class JwtService implements JwtPort, RefreshTokenPort, TokenValidator {
 
     /**
      * Parses and validates a JWT. Returns null if invalid.
+     * Used internally for extractJti/extractExpiration.
      */
-    @Override
     public Claims parseToken(String token) {
         try {
             return Jwts.parser()

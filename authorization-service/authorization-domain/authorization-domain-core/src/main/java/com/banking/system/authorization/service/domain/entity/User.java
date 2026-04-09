@@ -6,11 +6,13 @@ import com.banking.system.authorization.service.domain.event.UserDeletedEvent;
 import com.banking.system.authorization.service.domain.event.UserLoggedInEvent;
 import com.banking.system.authorization.service.domain.event.UserLoggedOutEvent;
 import com.banking.system.authorization.service.domain.exception.AuthorizationDomainException;
+import com.banking.system.authorization.service.domain.valueobject.AccountId;
 import com.banking.system.authorization.service.domain.valueobject.Email;
 import com.banking.system.authorization.service.domain.valueobject.EncryptedPassword;
 import com.banking.system.authorization.service.domain.valueobject.UserRole;
 import com.banking.system.common.domain.entity.AggregateRoot;
 import com.banking.system.common.domain.valueobject.UserId;
+
 import java.time.ZonedDateTime;
 
 /**
@@ -28,6 +30,7 @@ public class User extends AggregateRoot<UserId> {
     private boolean enabled;
     private ZonedDateTime createdAt;
     private ZonedDateTime updatedAt;
+    private AccountId accountId;
 
     private User(Builder builder) {
         super.setId(builder.id);
@@ -39,6 +42,7 @@ public class User extends AggregateRoot<UserId> {
         enabled = builder.enabled;
         createdAt = builder.createdAt;
         updatedAt = builder.updatedAt;
+        accountId = builder.accountId;
     }
 
     public Email getEmail() {
@@ -73,7 +77,9 @@ public class User extends AggregateRoot<UserId> {
         return updatedAt;
     }
 
-
+    public AccountId getAccountId() {
+        return accountId;
+    }
 
     /**
      * Validates and initialises a brand-new user.
@@ -81,7 +87,7 @@ public class User extends AggregateRoot<UserId> {
      */
     public void initializeUser() {
         validateUser();
-        this.enabled   = true;
+        this.enabled = true;
         this.createdAt = ZonedDateTime.now();
         this.updatedAt = ZonedDateTime.now();
         addDomainEvent(new UserCreatedEvent(this, createdAt));
@@ -112,9 +118,14 @@ public class User extends AggregateRoot<UserId> {
      * Raises a {@link UserDeletedEvent}.
      */
     public void delete() {
-        this.enabled   = false;
+        this.enabled = false;
         this.updatedAt = ZonedDateTime.now();
         addDomainEvent(new UserDeletedEvent(this, updatedAt));
+    }
+
+    public void associateAccount(AccountId accountId){
+        this.accountId = accountId;
+        this.updatedAt = ZonedDateTime.now();
     }
 
     private void validateUser() {
@@ -142,6 +153,7 @@ public class User extends AggregateRoot<UserId> {
         private boolean enabled;
         private ZonedDateTime createdAt;
         private ZonedDateTime updatedAt;
+        private AccountId accountId;
 
         private Builder() {
         }
@@ -192,6 +204,11 @@ public class User extends AggregateRoot<UserId> {
 
         public Builder updatedAt(ZonedDateTime val) {
             updatedAt = val;
+            return this;
+        }
+
+        public Builder accountId(AccountId val) {
+            accountId = val;
             return this;
         }
 

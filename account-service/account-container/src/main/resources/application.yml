@@ -1,0 +1,109 @@
+server:
+  port: 8082
+account-service:
+  account-request-topic-name: account-request
+  account-response-topic-name: account-response
+spring:
+  application:
+    name: account-service
+  # ── DataSource ────────────────────────────────────────────────────────────
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auth_db?currentSchema=account&binaryTransfer=true&reWriteBatchedInserts=true&stringtype=unspecified
+    username: auth_user
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 10
+      minimum-idle: 2
+
+  # ── JPA ───────────────────────────────────────────────────────────────────
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  # ── SQL Init ─────────────────────────────────────────────────────────────
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+  # ── Jackson ───────────────────────────────────────────────────────────────
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+
+# ── Security JWT (common TokenValidator via JWKS) ────────────────────────────
+security:
+  jwt:
+    jwks-uri: http://localhost:8080/.well-known/jwks.json
+    jwks-refresh-minutes: 60
+
+# ── Outbox Schedulers ─────────────────────────────────────────────────────────
+account:
+  outbox:
+    scheduler:
+      fixed-delay: 2000
+    cleaner:
+      fixed-delay: 600000
+
+# ── Actuator ──────────────────────────────────────────────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.banking.system: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+
+kafka-config:
+  bootstrap-servers: localhost:19092, localhost:29092, localhost:39092
+  schema-registry-url-key: schema.registry.url
+  schema-registry-url: http://localhost:8081
+  num-of-partitions: 3
+  replication-factor: 3
+
+kafka-producer-config:
+  key-serializer-class: org.apache.kafka.common.serialization.StringSerializer
+  value-serializer-class: io.confluent.kafka.serializers.KafkaAvroSerializer
+  compression-type: none
+  acks: all
+  batch-size: 16384
+  batch-size-boost-factor: 100
+  linger-ms: 5
+  request-timeout-ms: 60000
+  retry-count: 5
+
+kafka-consumer-config:
+  key-deserializer-class: org.apache.kafka.common.serialization.StringDeserializer
+  value-deserializer-class: io.confluent.kafka.serializers.KafkaAvroDeserializer
+  user-group-id: user-topic-consumer
+  auto-offset-reset: earliest
+  specific-avro-reader-key: specific.avro.reader
+  specific-avro-reader: true
+  batch-listener: false
+  auto-startup: true
+  concurrency-level: 3
+  session-timeout-ms: 10000
+  heartbeat-interval-ms: 3000
+  max-poll-interval-ms: 300000
+  poll-timeout-ms: 150
+  max-poll-records: 500
+  max-partition-fetch-bytes-default: 1048576
+  max-partition-fetch-bytes-boost-factor: 1

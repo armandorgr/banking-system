@@ -7,7 +7,7 @@ target/
 # Keys — NEVER commit private keys
 **/keys/private.pem
 **/keys/*.pem
-
+.claude
 # IDE
 .idea/
 *.iml
@@ -21,7 +21,8 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
-
+minibank_impl_spec.txt
+prompt.txt
 # Docker volumes
 **/volumes/postgres/data/**
 **/volumes/kafka/broker-1/**

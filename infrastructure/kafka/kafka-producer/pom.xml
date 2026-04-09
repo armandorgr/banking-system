@@ -36,5 +36,13 @@
             <groupId>io.confluent</groupId>
             <artifactId>kafka-avro-serializer</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.banking.system</groupId>
+            <artifactId>account-domain-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.banking.system</groupId>
+            <artifactId>outbox</artifactId>
+        </dependency>
     </dependencies>
 </project>

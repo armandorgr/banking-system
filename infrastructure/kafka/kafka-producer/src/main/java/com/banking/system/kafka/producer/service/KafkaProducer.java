@@ -1,8 +1,11 @@
 package com.banking.system.kafka.producer.service;
 
+import jakarta.annotation.PreDestroy;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.avro.specific.SpecificRecordBase;
+import org.springframework.kafka.KafkaException;
+import org.springframework.kafka.core.KafkaProducerException;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
@@ -37,19 +40,21 @@ public class KafkaProducer<K extends Serializable, V extends SpecificRecordBase>
                      BiConsumer<SendResult<K, V>, Throwable> callback) {
 
         log.info("Sending message to topic='{}' key='{}'", topicName, key);
-        CompletableFuture<SendResult<K, V>> future = kafkaTemplate.send(topicName, key, message);
+        try {
+            CompletableFuture<SendResult<K, V>> future = kafkaTemplate.send(topicName, key, message);
+            future.whenComplete(callback);
+        } catch (KafkaException e) {
+            log.error("Error on kafka producer with key: {}, message: {} and exception: {}", key, message,
+                    e.getMessage());
+            throw e;
+        }
+    }
 
-        future.whenComplete((result, ex) -> {
-            if (ex != null) {
-                log.error("Failed to send message to topic='{}' key='{}': {}",
-                        topicName, key, ex.getMessage(), ex);
-            } else {
-                log.info("Message sent successfully to topic='{}' partition={} offset={}",
-                        topicName,
-                        result.getRecordMetadata().partition(),
-                        result.getRecordMetadata().offset());
-            }
-            callback.accept(result, ex);
-        });
+    @PreDestroy
+    public void close() {
+        if (kafkaTemplate != null) {
+            log.info("Closing kafka producer!");
+            kafkaTemplate.destroy();
+        }
     }
 }

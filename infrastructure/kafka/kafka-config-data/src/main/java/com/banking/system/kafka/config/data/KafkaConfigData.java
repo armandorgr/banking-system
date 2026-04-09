@@ -17,7 +17,4 @@ public class KafkaConfigData {
     private String schemaRegistryUrl;
     private Integer numOfPartitions;
     private Short replicationFactor;
-
-    // Topic names
-    private String authorizationEventsTopicName;
 }

@@ -4,15 +4,14 @@
 -- =============================================================================
 
 
-
-DROP SCHEMA IF EXISTS "auth" CASCADE;
-CREATE SCHEMA "auth";
+DROP SCHEMA  IF EXISTS "auth" CASCADE;
+CREATE SCHEMA IF NOT EXISTS "auth";
 
 -- -----------------------------------------------------------------------------
 -- USERS
 -- -----------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS "auth".users (
-    id              uuid            NOT NULL DEFAULT gen_random_uuid(),
+    id              uuid            NOT NULL,
     email           VARCHAR(255)    NOT NULL,
     password        VARCHAR(255)    NOT NULL,
     first_name      VARCHAR(100)    NOT NULL,
@@ -21,6 +20,7 @@ CREATE TABLE IF NOT EXISTS "auth".users (
     enabled         BOOLEAN         NOT NULL DEFAULT TRUE,
     created_at      TIMESTAMP       NOT NULL DEFAULT NOW(),
     updated_at      TIMESTAMP       NOT NULL DEFAULT NOW(),
+    account_id      uuid            DEFAULT NULL,
 
     CONSTRAINT pk_users PRIMARY KEY (id),
     CONSTRAINT uq_users_email UNIQUE (email)

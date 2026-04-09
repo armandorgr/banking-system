@@ -1,7 +1,7 @@
 {
   "namespace": "com.banking.system.kafka.avro.model",
   "type": "record",
-  "name": "UserCreatedAvroModel",
+  "name": "AccountRequestAvroModel",
   "fields": [
     {"name": "sagaId",    "type": "string"},
     {"name": "userId",    "type": "string"},

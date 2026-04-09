@@ -1,6 +1,10 @@
 server:
   port: 8080
 
+authorization-service:
+  account-request-topic-name: account-request
+  account-response-topic-name: account-response
+
 spring:
   application:
     name: authorization-service
@@ -41,6 +45,11 @@ spring:
       write-dates-as-timestamps: false
     time-zone: UTC
 
+# ── Security JWT (common TokenValidator) ──────────────────────────────────────
+security:
+  jwt:
+    public-key-path: classpath:keys/public.pem
+
 # ── JWT ───────────────────────────────────────────────────────────────────────
 jwt:
   private-key-path: classpath:keys/private.pem
@@ -57,12 +66,11 @@ kafka-config:
   schema-registry-url: http://localhost:8081
   num-of-partitions: 3
   replication-factor: 3
-  authorization-events-topic-name: authorization-events
 
 kafka-producer-config:
   key-serializer-class: org.apache.kafka.common.serialization.StringSerializer
   value-serializer-class: io.confluent.kafka.serializers.KafkaAvroSerializer
-  compression-type: snappy
+  compression-type: none
   acks: all
   batch-size: 16384
   batch-size-boost-factor: 100
@@ -72,8 +80,11 @@ kafka-producer-config:
 
 kafka-consumer-config:
   key-deserializer-class: org.apache.kafka.common.serialization.StringDeserializer
-  value-deserializer-class: io.confluent.kafka.serializers.KafkaAvroSerializer
+  value-deserializer-class: io.confluent.kafka.serializers.KafkaAvroDeserializer
+  account-group-id: account-topic-consumer
   auto-offset-reset: earliest
+  specific-avro-reader-key: specific.avro.reader
+  specific-avro-reader: true
   batch-listener: false
   auto-startup: true
   concurrency-level: 3

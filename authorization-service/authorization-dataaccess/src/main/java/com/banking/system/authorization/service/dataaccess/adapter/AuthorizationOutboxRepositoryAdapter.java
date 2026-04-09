@@ -5,10 +5,12 @@ import com.banking.system.authorization.service.application.service.port.output.
 import com.banking.system.authorization.service.dataaccess.mapper.DataAccessMapper;
 import com.banking.system.authorization.service.dataaccess.repository.AuthorizationOutboxJpaRepository;
 import com.banking.system.outbox.model.OutboxStatus;
+import com.banking.system.saga.SagaStatus;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -19,7 +21,7 @@ import java.util.stream.Collectors;
 public class AuthorizationOutboxRepositoryAdapter implements AuthorizationOutboxRepository {
 
     private final AuthorizationOutboxJpaRepository jpaRepository;
-    private final DataAccessMapper                 mapper;
+    private final DataAccessMapper mapper;
 
     @Override
     public AuthorizationOutboxMessage save(AuthorizationOutboxMessage msg) {
@@ -46,5 +48,11 @@ public class AuthorizationOutboxRepositoryAdapter implements AuthorizationOutbox
     @Transactional
     public void deleteByOutboxStatus(OutboxStatus outboxStatus) {
         jpaRepository.deleteByOutboxStatus(outboxStatus);
+    }
+
+    @Override
+    public Optional<AuthorizationOutboxMessage> findByTypeAndSagaIdAndSagaStatus(String type, UUID sagaId, SagaStatus... sagaStatus) {
+        return jpaRepository.findByTypeAndSagaIdAndSagaStatusIn(type, sagaId, Arrays.asList(sagaStatus))
+                .map(mapper::jpaToOutboxMessage);
     }
 }
