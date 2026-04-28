@@ -1,4 +1,4 @@
-package com.banking.system.account.service.domain.valueobject;
+package com.banking.system.common.domain.valueobject;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

@@ -1,7 +1,7 @@
 package com.banking.system.account.service.domain.entity;
 
 import com.banking.system.account.service.domain.valueobject.AccountId;
-import com.banking.system.account.service.domain.valueobject.Money;
+import com.banking.system.common.domain.valueobject.Money;
 import com.banking.system.account.service.domain.valueobject.ReservationId;
 import com.banking.system.account.service.domain.valueobject.ReservationStatus;
 import com.banking.system.account.service.domain.valueobject.TransferId;

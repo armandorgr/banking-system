@@ -1,0 +1,52 @@
+server:
+  port: 8083
+transfer-service:
+  balance-reservation-request-topic-name: balance-request
+  balance-reservation-response-topic-name: balance-response
+spring:
+  application:
+    name: transfer-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/auth_db?currentSchema=transfer&binaryTransfer=true&reWriteBatchedInserts=true&stringtype=unspecified
+    username: auth_user
+    password: admin
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      connection-timeout: 20000
+      maximum-pool-size: 10
+      minimum-idle: 2
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    time-zone: UTC
+security:
+  jwt:
+    jwks-uri: http://localhost:8080/.well-known/jwks.json
+    jwks-refresh-minutes: 60
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+logging:
+  level:
+    com.banking.system: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN

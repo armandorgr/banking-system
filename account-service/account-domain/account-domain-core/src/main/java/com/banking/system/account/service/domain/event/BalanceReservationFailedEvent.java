@@ -2,7 +2,7 @@ package com.banking.system.account.service.domain.event;
 
 import com.banking.system.account.service.domain.entity.Account;
 import com.banking.system.account.service.domain.valueobject.AccountId;
-import com.banking.system.account.service.domain.valueobject.Money;
+import com.banking.system.common.domain.valueobject.Money;
 import com.banking.system.account.service.domain.valueobject.TransferId;
 import com.banking.system.common.domain.event.DomainEvent;
 

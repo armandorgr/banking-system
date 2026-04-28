@@ -7,7 +7,7 @@ import com.banking.system.account.service.domain.event.BalanceReservedEvent;
 import com.banking.system.account.service.domain.exception.AccountDomainException;
 import com.banking.system.account.service.domain.valueobject.AccountId;
 import com.banking.system.account.service.domain.valueobject.AccountStatus;
-import com.banking.system.account.service.domain.valueobject.Money;
+import com.banking.system.common.domain.valueobject.Money;
 import com.banking.system.account.service.domain.valueobject.ReservationId;
 import com.banking.system.account.service.domain.valueobject.ReservationStatus;
 import com.banking.system.account.service.domain.valueobject.TransferId;

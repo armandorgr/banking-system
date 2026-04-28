@@ -1,0 +1,39 @@
+{
+  "namespace": "com.banking.system.kafka.avro.model",
+  "type": "record",
+  "name": "BalanceReservationResponseAvroModel",
+  "fields": [
+    {
+      "name": "sagaId",
+      "type": "string"
+    },
+    {
+      "name": "transferId",
+      "type": "string"
+    },
+    {
+      "name": "reservationId",
+      "type": "string"
+    },
+    {
+      "name": "accountId",
+      "type": "string"
+    },
+    {
+      "name": "amount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 19,
+        "scale": 2
+      }
+    },
+    {
+      "name": "createdAt",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      }
+    }
+  ]
+}

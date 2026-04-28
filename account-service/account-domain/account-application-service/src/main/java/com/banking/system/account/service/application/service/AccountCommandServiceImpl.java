@@ -17,7 +17,7 @@ import com.banking.system.account.service.domain.event.BalanceReservedEvent;
 import com.banking.system.account.service.domain.exception.AccountNotFoundException;
 import com.banking.system.account.service.domain.service.AccountDomainService;
 import com.banking.system.account.service.domain.valueobject.AccountId;
-import com.banking.system.account.service.domain.valueobject.Money;
+import com.banking.system.common.domain.valueobject.Money;
 import com.banking.system.account.service.domain.valueobject.ReservationId;
 import com.banking.system.account.service.domain.valueobject.TransferId;
 import com.banking.system.outbox.model.OutboxStatus;
