@@ -9,6 +9,7 @@ import com.banking.system.transfer.service.dataaccess.mapper.DataAccessMapper;
 import com.banking.system.transfer.service.dataaccess.repository.TransferOutboxJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Arrays;
 import java.util.List;
@@ -29,19 +30,33 @@ public class TransferOutboxRepositoryAdapter implements TransferOutboxRepository
     }
 
     @Override
+    public List<TransferOutboxMessage> findByOutboxStatus(OutboxStatus outboxStatus) {
+        return repository.findByOutboxStatus(outboxStatus).stream()
+                .map(mapper::transferOutboxEntityToTransferOutboxMessage)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public Optional<List<TransferOutboxMessage>> findByTypeAndOutboxStatusAndSagaStatus(String type, OutboxStatus outboxStatus, SagaStatus... sagaStatus) {
-        return Optional.of(repository.findByTypeAndOutboxStatusAndSagaStatus(type, outboxStatus, Arrays.asList(sagaStatus)).orElseThrow(
+        return Optional.of(repository.findByTypeAndOutboxStatusAndSagaStatusIn(type, outboxStatus, Arrays.asList(sagaStatus)).orElseThrow(
                         () -> new TransferOutboxMessageNotFoundException("Transfer outbox message could not be found for saga type " + type)).stream()
                 .map(mapper::transferOutboxEntityToTransferOutboxMessage).collect(Collectors.toList()));
     }
 
     @Override
     public Optional<TransferOutboxMessage> findByTypeAndSagaIdAndSagaStatus(String type, UUID sagaId, SagaStatus... sagaStatus) {
-        return repository.findByTypeAndSagaIdAndSagaStatus(type, sagaId, Arrays.asList(sagaStatus)).map(mapper::transferOutboxEntityToTransferOutboxMessage);
+        return repository.findByTypeAndSagaIdAndSagaStatusIn(type, sagaId, Arrays.asList(sagaStatus)).map(mapper::transferOutboxEntityToTransferOutboxMessage);
     }
 
     @Override
+    @Transactional
+    public void deleteByOutboxStatus(OutboxStatus outboxStatus) {
+        repository.deleteByOutboxStatus(outboxStatus);
+    }
+
+    @Override
+    @Transactional
     public void deleteByTypeAndOutboxStatusAndSagaStatus(String type, OutboxStatus outboxStatus, SagaStatus... sagaStatus) {
-        repository.deleteByTypeAndOutboxStatusAndSagaStatus(type, outboxStatus, Arrays.asList(sagaStatus));
+        repository.deleteByTypeAndOutboxStatusAndSagaStatusIn(type, outboxStatus, Arrays.asList(sagaStatus));
     }
 }

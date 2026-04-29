@@ -1,0 +1,43 @@
+{
+  "namespace": "com.banking.system.kafka.avro.model",
+  "type": "record",
+  "name": "BalanceConfirmationResponseAvroModel",
+  "fields": [
+    {
+      "name": "sagaId",
+      "type": "string"
+    },
+    {
+      "name": "transferId",
+      "type": "string"
+    },
+    {
+      "name": "accountId",
+      "type": "string"
+    },
+    {
+      "name": "reservationId",
+      "type": "string"
+    },
+    {
+      "name": "status",
+      "type": {
+        "type": "enum",
+        "name": "BalanceConfirmationStatus",
+        "symbols": ["SUCCESS", "FAILED"]
+      }
+    },
+    {
+      "name": "reason",
+      "type": ["null", "string"],
+      "default": null
+    },
+    {
+      "name": "createdAt",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      }
+    }
+  ]
+}

@@ -14,6 +14,7 @@ import org.mapstruct.Mapper;
 public interface DataAccessMapper {
     default TransferJpaEntity transferToJpa(Transfer transfer) {
         return TransferJpaEntity.builder()
+                .id(transfer.getId() != null ? transfer.getId().getValue() : null)
                 .fromAccountId(transfer.getFromAccountId().getValue())
                 .toAccountId(transfer.getToAccountId().getValue())
                 .amount(transfer.getAmount().getAmount())

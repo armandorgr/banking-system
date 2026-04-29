@@ -32,8 +32,6 @@ public class SecurityConfig extends BaseSecurityConfig {
     @Override
     protected void configureHttpSecurity(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth
-                .requestMatchers(HttpMethod.POST,
-                        "/api/v1/transfers").permitAll()
                 .requestMatchers(HttpMethod.GET, "/.well-known/jwks.json").permitAll()
                 .anyRequest().authenticated());
     }

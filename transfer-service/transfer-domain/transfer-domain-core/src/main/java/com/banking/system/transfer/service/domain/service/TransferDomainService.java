@@ -8,6 +8,8 @@ import com.banking.system.transfer.service.domain.event.TransferFailedEvent;
 public interface TransferDomainService {
     TransferCreatedEvent validateAndInitiateTransfer(Transfer transfer);
 
+    void markReserved(Transfer transfer);
+
     TransferCompletedEvent complete(Transfer transfer);
 
     TransferFailedEvent fail(Transfer transfer, String reason);

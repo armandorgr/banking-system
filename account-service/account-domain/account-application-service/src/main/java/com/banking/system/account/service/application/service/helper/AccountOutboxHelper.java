@@ -2,6 +2,8 @@ package com.banking.system.account.service.application.service.helper;
 
 import com.banking.system.account.service.application.service.outbox.model.AccountCreatedEventPayload;
 import com.banking.system.account.service.application.service.outbox.model.AccountOutboxMessage;
+import com.banking.system.account.service.application.service.outbox.model.BalanceConfirmationResponsePayload;
+import com.banking.system.account.service.application.service.outbox.model.BalanceReservationResponsePayload;
 import com.banking.system.account.service.application.service.port.output.repository.AccountOutboxRepository;
 import com.banking.system.account.service.domain.event.AccountCreatedEvent;
 import com.banking.system.outbox.model.OutboxStatus;
@@ -18,6 +20,8 @@ import java.time.ZonedDateTime;
 import java.util.UUID;
 
 import static com.banking.system.saga.SagaConstants.AUTHORIZATION_SAGA_NAME;
+import static com.banking.system.saga.SagaConstants.BALANCE_CONFIRMATION_RESPONSE;
+import static com.banking.system.saga.SagaConstants.BALANCE_RESERVATION_RESPONSE;
 
 @Slf4j
 @Component
@@ -33,27 +37,65 @@ public class AccountOutboxHelper {
                                                 UUID sagaId,
                                                 SagaStatus sagaStatus,
                                                 OutboxStatus outboxStatus) {
-        AccountOutboxMessage outboxMessage = AccountOutboxMessage.builder()
+        save(buildOutboxMessage(serialize(payload), AUTHORIZATION_SAGA_NAME,
+                sagaId, sagaStatus, outboxStatus));
+    }
+
+    @Transactional
+    public void saveBalanceReservationResponseOutboxMessage(BalanceReservationResponsePayload payload,
+                                                            UUID sagaId,
+                                                            SagaStatus sagaStatus,
+                                                            OutboxStatus outboxStatus) {
+        save(buildOutboxMessage(serialize(payload), BALANCE_RESERVATION_RESPONSE,
+                sagaId, sagaStatus, outboxStatus));
+    }
+
+    @Transactional
+    public void saveBalanceConfirmationResponseOutboxMessage(BalanceConfirmationResponsePayload payload,
+                                                             UUID sagaId,
+                                                             SagaStatus sagaStatus,
+                                                             OutboxStatus outboxStatus) {
+        save(buildOutboxMessage(serialize(payload), BALANCE_CONFIRMATION_RESPONSE,
+                sagaId, sagaStatus, outboxStatus));
+    }
+
+    @Transactional
+    public void updateOutboxStatus(AccountOutboxMessage message, OutboxStatus status) {
+        message.setOutboxStatus(status);
+        message.setProcessedAt(ZonedDateTime.now(ZoneId.of("UTC")));
+        accountOutboxRepository.save(message);
+        log.info("AccountOutboxMessage id={} status updated to {}", message.getId(), status);
+    }
+
+    private AccountOutboxMessage buildOutboxMessage(String payloadJson,
+                                                    String type,
+                                                    UUID sagaId,
+                                                    SagaStatus sagaStatus,
+                                                    OutboxStatus outboxStatus) {
+        return AccountOutboxMessage.builder()
                 .id(UUID.randomUUID())
                 .sagaId(sagaId)
                 .createdAt(ZonedDateTime.now(ZoneId.of("UTC")))
-                .type(AUTHORIZATION_SAGA_NAME)
-                .payload(serializePayload(payload))
+                .type(type)
+                .payload(payloadJson)
                 .outboxStatus(outboxStatus)
                 .sagaStatus(sagaStatus)
                 .version(0)
                 .build();
-
-        accountOutboxRepository.save(outboxMessage);
-        log.info("AccountOutboxMessage saved with id: {} for saga: {}", outboxMessage.getId(), sagaId);
     }
 
-    private String serializePayload(AccountCreatedEventPayload payload) {
+    private void save(AccountOutboxMessage outboxMessage) {
+        accountOutboxRepository.save(outboxMessage);
+        log.info("AccountOutboxMessage saved id={} sagaId={} type={}",
+                outboxMessage.getId(), outboxMessage.getSagaId(), outboxMessage.getType());
+    }
+
+    private String serialize(Object payload) {
         try {
             return objectMapper.writeValueAsString(payload);
         } catch (JsonProcessingException e) {
-            log.error("Failed to serialize AccountCreatedEventPayload", e);
-            throw new RuntimeException("Failed to serialize AccountCreatedEventPayload", e);
+            log.error("Failed to serialize {}", payload.getClass().getSimpleName(), e);
+            throw new RuntimeException("Failed to serialize " + payload.getClass().getSimpleName(), e);
         }
     }
 }

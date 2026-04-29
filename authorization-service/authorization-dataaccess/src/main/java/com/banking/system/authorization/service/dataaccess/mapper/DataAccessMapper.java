@@ -36,6 +36,7 @@ public interface DataAccessMapper {
                 .enabled(user.isEnabled())
                 .createdAt(user.getCreatedAt())
                 .updatedAt(user.getUpdatedAt())
+                .accountId(user.getAccountId() == null ? null : user.getAccountId().getValue())
                 .build();
     }
 

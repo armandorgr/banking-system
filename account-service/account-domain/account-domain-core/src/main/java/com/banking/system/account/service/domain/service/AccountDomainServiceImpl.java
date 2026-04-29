@@ -1,6 +1,7 @@
 package com.banking.system.account.service.domain.service;
 
 import com.banking.system.account.service.domain.entity.Account;
+import com.banking.system.account.service.domain.entity.BalanceReservation;
 import com.banking.system.account.service.domain.event.AccountCreatedEvent;
 import com.banking.system.account.service.domain.event.BalanceReservedEvent;
 import com.banking.system.common.domain.valueobject.Money;
@@ -25,12 +26,12 @@ public class AccountDomainServiceImpl implements AccountDomainService {
     }
 
     @Override
-    public void confirmReservation(Account account, ReservationId reservationId) {
-        account.confirmReservation(reservationId);
+    public BalanceReservation confirmReservation(Account account, ReservationId reservationId) {
+        return account.confirmReservation(reservationId);
     }
 
     @Override
-    public void releaseReservation(Account account, ReservationId reservationId) {
-        account.releaseReservation(reservationId);
+    public BalanceReservation releaseReservation(Account account, ReservationId reservationId) {
+        return account.releaseReservation(reservationId);
     }
 }

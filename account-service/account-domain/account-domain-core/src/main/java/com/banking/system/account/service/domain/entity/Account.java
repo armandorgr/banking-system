@@ -126,9 +126,10 @@ public class Account extends AggregateRoot<AccountId> {
      * Confirms a pending reservation, deducting the reserved amount from the balance.
      *
      * @param reservationId the reservation to confirm
+     * @return the modified reservation (now CONFIRMED) so callers can persist it
      * @throws AccountDomainException if reservation is not found or not pending
      */
-    public void confirmReservation(ReservationId reservationId) {
+    public BalanceReservation confirmReservation(ReservationId reservationId) {
         BalanceReservation reservation = findPendingReservation(reservationId);
         reservation.confirm();
         this.balance = this.balance.subtract(reservation.getAmount());
@@ -136,21 +137,24 @@ public class Account extends AggregateRoot<AccountId> {
 
         addDomainEvent(new BalanceConfirmedEvent(this, reservationId,
                 reservation.getTransferId(), ZonedDateTime.now()));
+        return reservation;
     }
 
     /**
      * Releases a pending reservation, making the reserved amount available again.
      *
      * @param reservationId the reservation to release
+     * @return the modified reservation (now RELEASED) so callers can persist it
      * @throws AccountDomainException if reservation is not found or not pending
      */
-    public void releaseReservation(ReservationId reservationId) {
+    public BalanceReservation releaseReservation(ReservationId reservationId) {
         BalanceReservation reservation = findPendingReservation(reservationId);
         reservation.release();
         this.updatedAt = ZonedDateTime.now();
 
         addDomainEvent(new BalanceReleasedEvent(this, reservationId,
                 reservation.getTransferId(), ZonedDateTime.now()));
+        return reservation;
     }
 
     /**

@@ -10,4 +10,8 @@ import org.springframework.context.annotation.Configuration;
 public class AccountServiceConfigData {
     private String accountRequestTopicName;
     private String accountResponseTopicName;
+    private String balanceReservationRequestTopicName;
+    private String balanceReservationResponseTopicName;
+    private String balanceConfirmationRequestTopicName;
+    private String balanceConfirmationResponseTopicName;
 }

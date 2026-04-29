@@ -11,10 +11,18 @@ services:
       echo -e 'Deleting kafka topics'
       kafka-topics --bootstrap-server kafka-broker-1:9092 --topic account-request --delete --if-exists
       kafka-topics --bootstrap-server kafka-broker-1:9092 --topic account-response --delete --if-exists
+      kafka-topics --bootstrap-server kafka-broker-1:9092 --topic balance-reservation-request --delete --if-exists
+      kafka-topics --bootstrap-server kafka-broker-1:9092 --topic balance-reservation-response --delete --if-exists
+      kafka-topics --bootstrap-server kafka-broker-1:9092 --topic balance-confirmation-request --delete --if-exists
+      kafka-topics --bootstrap-server kafka-broker-1:9092 --topic balance-confirmation-response --delete --if-exists
 
       echo -e 'Creating kafka topics'
       kafka-topics --bootstrap-server kafka-broker-1:9092 --create --if-not-exists --topic account-request --replication-factor 3 --partitions 3
       kafka-topics --bootstrap-server kafka-broker-1:9092 --create --if-not-exists --topic account-response --replication-factor 3 --partitions 3
+      kafka-topics --bootstrap-server kafka-broker-1:9092 --create --if-not-exists --topic balance-reservation-request --replication-factor 3 --partitions 3
+      kafka-topics --bootstrap-server kafka-broker-1:9092 --create --if-not-exists --topic balance-reservation-response --replication-factor 3 --partitions 3
+      kafka-topics --bootstrap-server kafka-broker-1:9092 --create --if-not-exists --topic balance-confirmation-request --replication-factor 3 --partitions 3
+      kafka-topics --bootstrap-server kafka-broker-1:9092 --create --if-not-exists --topic balance-confirmation-response --replication-factor 3 --partitions 3
 
       echo -e 'Successfully created the following topics:'
       kafka-topics --bootstrap-server kafka-broker-1:9092 --list

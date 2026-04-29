@@ -13,7 +13,8 @@
     },
     {
       "name": "reservationId",
-      "type": "string"
+      "type": ["null", "string"],
+      "default": null
     },
     {
       "name": "accountId",
@@ -27,6 +28,19 @@
         "precision": 19,
         "scale": 2
       }
+    },
+    {
+      "name": "status",
+      "type": {
+        "type": "enum",
+        "name": "BalanceReservationStatus",
+        "symbols": ["SUCCESS", "FAILED"]
+      }
+    },
+    {
+      "name": "reason",
+      "type": ["null", "string"],
+      "default": null
     },
     {
       "name": "createdAt",

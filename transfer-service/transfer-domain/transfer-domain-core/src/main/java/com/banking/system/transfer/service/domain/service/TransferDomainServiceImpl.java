@@ -12,6 +12,11 @@ public class TransferDomainServiceImpl implements TransferDomainService {
     }
 
     @Override
+    public void markReserved(Transfer transfer) {
+        transfer.markReserved();
+    }
+
+    @Override
     public TransferCompletedEvent complete(Transfer transfer) {
         return transfer.complete();
     }

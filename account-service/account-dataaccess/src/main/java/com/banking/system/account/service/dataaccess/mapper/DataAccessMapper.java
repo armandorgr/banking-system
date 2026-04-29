@@ -15,6 +15,8 @@ import com.banking.system.account.service.domain.valueobject.TransferId;
 import com.banking.system.common.domain.valueobject.UserId;
 import org.mapstruct.Mapper;
 
+import java.util.List;
+
 @Mapper(componentModel = "spring")
 public interface DataAccessMapper {
 
@@ -32,6 +34,10 @@ public interface DataAccessMapper {
     }
 
     default Account jpaToAccount(AccountJpaEntity jpa) {
+        return jpaToAccount(jpa, List.of());
+    }
+
+    default Account jpaToAccount(AccountJpaEntity jpa, List<BalanceReservation> reservations) {
         return Account.Builder.builder()
                 .id(AccountId.of(jpa.getId()))
                 .userId(UserId.of(jpa.getUserId()))
@@ -39,6 +45,7 @@ public interface DataAccessMapper {
                 .status(AccountStatus.valueOf(jpa.getStatus()))
                 .createdAt(jpa.getCreatedAt())
                 .updatedAt(jpa.getUpdatedAt())
+                .reservations(new java.util.ArrayList<>(reservations))
                 .build();
     }
 

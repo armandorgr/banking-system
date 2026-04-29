@@ -13,6 +13,7 @@ import com.banking.system.saga.SagaStatus;
 import com.banking.system.saga.SagaStep;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -33,6 +34,7 @@ public class AccountSaga implements SagaStep<AccountResponse> {
         this.authorizationOutboxHelper = authorizationOutboxHelper;
     }
 
+    @Transactional
     @Override
     public void process(AccountResponse data) {
         Optional<AuthorizationOutboxMessage> accountOutboxMessageResponse = authorizationOutboxHelper.getAuthorizationOutboxMessageBySagaIdAndSagaStatus(UUID.fromString(data.getSagaId()), SagaStatus.STARTED);
@@ -51,7 +53,6 @@ public class AccountSaga implements SagaStep<AccountResponse> {
         User user = userOptional.get();
         authorizationDomainService.associateAccount(user, new AccountId(UUID.fromString(data.getAccountId())));
         userRepository.save(user);
-
         authorizationOutboxHelper.save(getUpdatedAuthorizationOutboxMessage(accountOutboxMessage, SagaStatus.SUCCEEDED));
 
         log.info("Account with id: {} has been associated to user with id: {}", data.getAccountId(), data.getUserId());

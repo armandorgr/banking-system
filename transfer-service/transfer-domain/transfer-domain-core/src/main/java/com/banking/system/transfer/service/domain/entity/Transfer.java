@@ -32,7 +32,7 @@ public class Transfer extends AggregateRoot<TransferId> {
 
     public TransferCreatedEvent initializeTransfer() {
         validateTransfer();
-        this.status = TransferStatus.CREATED;
+        this.status = TransferStatus.PENDING;
         this.creadtedAt = ZonedDateTime.now();
         this.updatedAt = ZonedDateTime.now();
         TransferCreatedEvent event = new TransferCreatedEvent(this.getId(), fromAccountId, toAccountId, amount, creadtedAt);
@@ -40,7 +40,18 @@ public class Transfer extends AggregateRoot<TransferId> {
         return event;
     }
 
+    public void markReserved() {
+        if (this.status != TransferStatus.PENDING) {
+            throw new TransferDomainException("Transfer must be PENDING to be marked as RESERVED. Current status: " + this.status);
+        }
+        this.status = TransferStatus.RESERVED;
+        this.updatedAt = ZonedDateTime.now();
+    }
+
     public TransferCompletedEvent complete() {
+        if (this.status != TransferStatus.RESERVED) {
+            throw new TransferDomainException("Transfer must be RESERVED to be completed. Current status: " + this.status);
+        }
         this.status = TransferStatus.COMPLETED;
         this.updatedAt = ZonedDateTime.now();
         TransferCompletedEvent event = new TransferCompletedEvent(this.getId(), ZonedDateTime.now());

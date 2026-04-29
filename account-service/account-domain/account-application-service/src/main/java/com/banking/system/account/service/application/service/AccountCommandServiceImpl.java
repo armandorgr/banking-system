@@ -27,7 +27,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
 import java.util.UUID;
 
 @Slf4j
@@ -64,13 +63,8 @@ public class AccountCommandServiceImpl implements AccountCommandService {
         log.info("Reserving balance for account: {}, amount: {}, transferId: {}",
                 command.getAccountId(), command.getAmount(), command.getTransferId());
 
+        // Account is loaded WITH its pending reservations so available-balance is correct
         Account account = findAccountById(command.getAccountId());
-
-        List<BalanceReservation> pendingReservations =
-                balanceReservationRepository.findPendingByAccountId(account.getId());
-        pendingReservations.forEach((balanceReservation) -> {
-            account.reserveBalance(balanceReservation.getAmount(), balanceReservation.getTransferId());
-        });
 
         BalanceReservedEvent event = accountDomainService.reserveBalance(
                 account,
@@ -92,10 +86,10 @@ public class AccountCommandServiceImpl implements AccountCommandService {
         BalanceReservation reservation = findReservationById(reservationId);
         Account account = findAccountById(reservation.getAccountId().getValue());
 
-        accountDomainService.confirmReservation(account, reservation.getId());
+        BalanceReservation confirmed = accountDomainService.confirmReservation(account, reservation.getId());
 
         accountRepository.save(account);
-        balanceReservationRepository.save(reservation);
+        balanceReservationRepository.save(confirmed);
 
         log.info("Reservation confirmed: {}", reservationId);
     }

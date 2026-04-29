@@ -13,18 +13,24 @@ import java.util.UUID;
 
 @Repository
 public interface TransferOutboxJpaRepository extends JpaRepository<TransferOutboxJpaEntity, UUID> {
-    Optional<List<TransferOutboxJpaEntity>> findByTypeAndOutboxStatusAndSagaStatus(
+
+    List<TransferOutboxJpaEntity> findByOutboxStatus(OutboxStatus outboxStatus);
+
+    Optional<List<TransferOutboxJpaEntity>> findByTypeAndOutboxStatusAndSagaStatusIn(
             String type,
             OutboxStatus outboxStatus,
             List<SagaStatus> sagaStatus
     );
 
-    Optional<TransferOutboxJpaEntity> findByTypeAndSagaIdAndSagaStatus(
+    Optional<TransferOutboxJpaEntity> findByTypeAndSagaIdAndSagaStatusIn(
             String type,
             UUID sagaId,
             List<SagaStatus> sagaStatus
     );
 
     @Modifying
-    void deleteByTypeAndOutboxStatusAndSagaStatus(String type, OutboxStatus outboxStatus, List<SagaStatus> sagaStatus);
+    void deleteByOutboxStatus(OutboxStatus outboxStatus);
+
+    @Modifying
+    void deleteByTypeAndOutboxStatusAndSagaStatusIn(String type, OutboxStatus outboxStatus, List<SagaStatus> sagaStatus);
 }

@@ -3,6 +3,10 @@ server:
 account-service:
   account-request-topic-name: account-request
   account-response-topic-name: account-response
+  balance-reservation-request-topic-name: balance-reservation-request
+  balance-reservation-response-topic-name: balance-reservation-response
+  balance-confirmation-request-topic-name: balance-confirmation-request
+  balance-confirmation-response-topic-name: balance-confirmation-response
 spring:
   application:
     name: account-service
@@ -94,10 +98,12 @@ kafka-consumer-config:
   key-deserializer-class: org.apache.kafka.common.serialization.StringDeserializer
   value-deserializer-class: io.confluent.kafka.serializers.KafkaAvroDeserializer
   user-group-id: user-topic-consumer
+  balance-reservation-request-group-id: account-balance-reservation-request-consumer
+  balance-confirmation-request-group-id: account-balance-confirmation-request-consumer
   auto-offset-reset: earliest
   specific-avro-reader-key: specific.avro.reader
   specific-avro-reader: true
-  batch-listener: false
+  batch-listener: true
   auto-startup: true
   concurrency-level: 3
   session-timeout-ms: 10000
